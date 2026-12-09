@@ -1,818 +1,128 @@
-
 <!doctype html>
 <html lang="tr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080611">
-  <meta name="description" content="KauReflex ile refleksini ölç, Aim Laboratuvarı'nda nişan alma hızını ve CPS Ölçer ile tıklama hızını geliştir.">
-  <title>KauReflex — Refleks ve Aim Merkezi</title>
-  <link rel="stylesheet" href="style.css?v=20261110-admin-style2">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="KAUNOS DIST — Bağımsız sanatçılar için müzik dağıtım platformu.">
+  <title>KAUNOS DIST — Music Distribution</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=kaunos-dist-1">
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
-
-  <!-- SOL MENÜ -->
-  <div id="menu-overlay" class="menu-overlay" hidden></div>
-
-  <aside id="side-menu" class="side-menu" aria-label="Ana menü" aria-hidden="true">
-    <div class="side-menu-header">
-      <a class="brand-small" href="#" aria-label="KauReflex ana sayfa">
-        Kau<span>Reflex</span>
-      </a>
-      <button id="close-menu-btn" class="close-button" type="button" aria-label="Menüyü kapat">×</button>
-    </div>
-
-    <p class="menu-label">PLATFORM</p>
-
-    <button class="menu-link active" id="nav-reaction" type="button">
-      <span class="menu-icon">⚡</span>
-      <span>Tepki Ölçer</span>
-    </button>
-
-    <button class="menu-link" id="nav-aim" type="button">
-      <span class="menu-icon">◎</span>
-      <span>Aim Laboratuvarı</span>
-      <span class="menu-new">YENİ</span>
-    </button>
-
-    <button class="menu-link" id="nav-cps" type="button">
-      <span class="menu-icon">✥</span>
-      <span>CPS Ölçer</span>
-      <span class="menu-new">YENİ</span>
-    </button>
-
-    <div class="menu-divider"></div>
-
-    <p class="menu-label">HESAP</p>
-
-    <button class="menu-link" id="nav-profile" type="button">
-      <span class="menu-icon">♙</span>
-      <span>Profilim</span>
-    </button>
-
-    <button class="menu-link" id="nav-friends" type="button">
-      <span class="menu-icon">♧</span>
-      <span>Arkadaşlar</span>
-      <span class="menu-new">V5</span>
-    </button>
-
-    <button class="menu-link" id="nav-chat" type="button">
-      <span class="menu-icon">✉</span>
-      <span>Sohbet</span>
-      <span class="menu-new">YENİ</span>
-    </button>
-
-    <button class="menu-link" id="nav-admin" type="button" hidden>
-      <span class="menu-icon">♛</span>
-      <span>Admin Paneli</span>
-    </button>
-
-    <div class="side-menu-footer">
-      <span>KAUREFLEX</span>
-      <small>REFLEX TRAINING PLATFORM</small>
-    </div>
-  </aside>
-
-  <!-- ÜST MENÜ -->
-  <header class="topbar">
-    <div class="topbar-left">
-      <button id="menu-btn" class="menu-toggle" type="button"
-        aria-label="Menüyü aç" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <a class="brand-small" href="#" aria-label="KauReflex ana sayfa">
-        Kau<span>Reflex</span>
-      </a>
-    </div>
-
-    <nav class="account-actions" aria-label="Hesap işlemleri">
-      <span id="user-label" class="user-label" hidden></span>
-
-      <button class="button button-ghost" id="login-btn">
-        Giriş Yap
-      </button>
-
-      <button class="button button-primary small" id="register-btn">
-        Kayıt Ol
-      </button>
-
-      <button class="button button-ghost" id="profile-search-nav-btn" hidden>
-        ◉ Profilleri Ara
-      </button>
-
-      <button class="button button-ghost" id="friends-btn" hidden>
-        ♧ Arkadaşlar
-      </button>
-
-      <button class="button button-ghost" id="chat-btn" hidden>
-        ✉ Sohbet
-      </button>
-
-      <button class="button button-ghost" id="profile-btn" hidden>
-        Profilim
-      </button>
-
+  <header class="site-header">
+    <a class="wordmark" href="#" aria-label="KAUNOS DIST ana sayfa"><span class="wordmark-mark">K</span><span>KAUNOS <b>DIST</b></span></a>
+    <nav class="header-nav" aria-label="Ana menü">
+      <a href="#how-it-works">Nasıl çalışır?</a>
+      <a href="#services">Hizmetler</a>
+      <a href="#about">Hakkımızda</a>
     </nav>
+    <div class="header-actions">
+      <button class="btn btn-text" data-open-auth="login">Giriş yap</button>
+      <button class="btn btn-dark" data-open-auth="register">Hesap oluştur <span>↗</span></button>
+    </div>
+    <button class="mobile-menu-button" id="mobile-menu-button" aria-label="Menüyü aç">☰</button>
   </header>
 
-  <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="Hızlı gezinme" hidden>
-    <button class="mobile-nav-item active" id="mobile-nav-home" type="button"><span>⌂</span><small>Ana Sayfa</small></button>
-    <button class="mobile-nav-item" id="mobile-nav-friends" type="button"><span>♧</span><small>Arkadaşlar</small></button>
-    <button class="mobile-nav-item" id="mobile-nav-chat" type="button"><span>✉</span><small>Sohbet</small></button>
-    <button class="mobile-nav-item" id="mobile-nav-profile" type="button"><span>♙</span><small>Profilim</small></button>
-  </nav>
-
-  <main class="page">
-
-    <!-- ANA SAYFA -->
-    <div id="home-view">
-
-      <section class="hero">
-        <p class="eyebrow">
-          <span class="pulse-dot"></span>
-          REFLEKS VE PERFORMANS MERKEZİ
-        </p>
-
-        <h1>KauReflex</h1>
-        <h2>Refleksini Geliştir</h2>
-
-        <p class="intro">
-          Tepki hızını ölç, hedeflerini vur ve performansını geliştir.
-        </p>
-      </section>
-
-      <!-- TEPKİ ÖLÇER -->
-      <div id="reaction-view">
-
-        <section class="test-card" aria-labelledby="test-title">
-          <div class="test-heading">
-            <div>
-              <p class="eyebrow">HAZIR MISIN?</p>
-              <h3 id="test-title">5 turluk refleks testi</h3>
-            </div>
-
-            <div class="round-counter" id="round-counter">0 / 5</div>
-          </div>
-
-          <button id="reaction-area" class="reaction-area ready" type="button">
-            <span class="reaction-icon" id="reaction-icon">✦</span>
-            <strong id="reaction-title">BAŞLAMAK İÇİN TIKLA</strong>
-            <span id="reaction-help">
-              Ekran yeşile döndüğünde olabildiğince hızlı tıkla.
-            </span>
-          </button>
-
-          <div class="test-controls">
-            <button id="start-btn" class="button button-primary start-button">
-              Teste Başla
-            </button>
-
-            <p class="keyboard-hint">
-              Klavyeden <kbd>SPACE</kbd> tuşunu da kullanabilirsin.
-            </p>
-          </div>
-
-          <p id="status-message" class="status-message" role="status" aria-live="polite">
-            Hazır olduğunda teste başla.
-          </p>
-        </section>
-
-        <section class="stats-grid" aria-label="Performans istatistikleri">
-          <article class="stat-card">
-            <span class="stat-label">TEST ORTALAMASI</span>
-            <strong id="average-stat">—</strong>
-            <small>ms</small>
-          </article>
-
-          <article class="stat-card">
-            <span class="stat-label">SON DENEME</span>
-            <strong id="last-stat">—</strong>
-            <small>ms</small>
-          </article>
-
-          <article class="stat-card">
-            <span class="stat-label">KİŞİSEL REKOR</span>
-            <strong id="best-stat">—</strong>
-            <small>ms</small>
-          </article>
-        </section>
-
-        <section class="save-card">
-          <div class="save-symbol">✧</div>
-
-          <div>
-            <h3>Rekorunu sakla</h3>
-            <p id="save-description">
-              Rekorunu buluta kaydetmek için giriş yap.
-              Üye olmadan da test çözebilirsin.
-            </p>
-          </div>
-
-          <button id="save-btn" class="button button-outline" disabled>
-            Rekoru Kaydet
-          </button>
-        </section>
-
-        <section class="history-section">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">PERFORMANS TAKİBİ</p>
-              <h3>Deneme geçmişi</h3>
-            </div>
-
-            <button id="clear-history-btn" class="text-button">
-              Geçmişi temizle
-            </button>
-          </div>
-
-          <div id="history-list" class="history-list">
-            <p class="empty-history">
-              Henüz tamamlanmış bir testin yok. İlk denemeni yap!
-            </p>
-          </div>
-        </section>
-        <section class="leaderboard-section"><div class="section-heading"><div><p class="eyebrow">KAUREFLEX GLOBAL</p><h3>Tepki Ölçer · Top 100</h3></div><span class="leaderboard-unit">En düşük ms</span></div><div id="reaction-leaderboard" class="leaderboard-list"><p class="leaderboard-empty">Sıralama yükleniyor...</p></div></section>
+  <main id="marketing-view">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> BAĞIMSIZ SANATÇILAR İÇİN DİJİTAL DAĞITIM</p>
+        <h1>Müziğin için<br><em>yeni bir yol.</em></h1>
+        <p class="hero-lead">Müziğini tek bir yerden yönet. Yayınlarını planla, eser bilgilerini düzenle ve dağıtım sürecini takip et.</p>
+        <div class="hero-actions">
+          <button class="btn btn-dark btn-large" data-open-auth="register">Hemen başla <span>↗</span></button>
+          <a class="btn btn-outline btn-large" href="#how-it-works">Platformu keşfet</a>
+        </div>
+        <div class="hero-note"><span class="note-check">✓</span> Sanatçı odaklı, sade ve şeffaf bir çalışma alanı.</div>
       </div>
-
-      <!-- AIM LABORATUVARI -->
-      <section id="aim-view" class="aim-view" hidden>
-
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">KAUREFLEX TRAINING</p>
-            <h3>Aim Laboratuvarı</h3>
-            <p class="intro">
-              Hedefleri yakala, isabet oranını ve hızını geliştir.
-            </p>
-          </div>
+      <div class="hero-art" aria-label="Müzik dağıtım paneli önizlemesi">
+        <div class="art-paper">
+          <div class="art-top"><span>KAUNOS DIST</span><span>ARTIST WORKSPACE / 01</span></div>
+          <div class="art-cover"><div class="cover-orbit"></div><div class="cover-caption">SOUND<br>WITHOUT<br>LIMITS.</div></div>
+          <div class="art-track"><div><strong>Yeni bir başlangıç</strong><small>Single · Demo release</small></div><span class="track-status">TASLAK</span></div>
+          <div class="art-progress"><span></span></div>
+          <div class="art-bottom"><span>RELEASE MANAGEMENT</span><span>01 — 04</span></div>
         </div>
-
-        <section class="aim-card">
-          <div class="aim-heading">
-            <div>
-              <p class="eyebrow">OYUN MODU</p>
-              <h3>Zorluk Seviyesi</h3>
-            </div>
-
-            <span class="aim-duration">30 SANİYE</span>
-          </div>
-
-          <div class="aim-difficulties">
-            <button class="difficulty-btn easy active" data-difficulty="easy" type="button">
-              <strong>KOLAY</strong>
-              <small>Başlangıç</small>
-            </button>
-
-            <button class="difficulty-btn medium" data-difficulty="medium" type="button">
-              <strong>ORTA</strong>
-              <small>Gelişen</small>
-            </button>
-
-            <button class="difficulty-btn hard" data-difficulty="hard" type="button">
-              <strong>ZOR</strong>
-              <small>Uzman</small>
-            </button>
-          </div>
-
-          <div class="aim-stats">
-            <div class="aim-stat">
-              <small>SKOR</small>
-              <strong id="aim-score">0</strong>
-            </div>
-
-            <div class="aim-stat">
-              <small>KALAN SÜRE</small>
-              <strong id="aim-time">30</strong>
-            </div>
-
-            <div class="aim-stat">
-              <small>İSABET</small>
-              <strong id="aim-hits">0</strong>
-            </div>
-
-            <div class="aim-stat">
-              <small>DOĞRULUK</small>
-              <strong id="aim-accuracy">%0</strong>
-            </div>
-          </div>
-
-          <div class="aim-board-wrapper">
-            <div id="aim-grid" class="aim-grid"
-              role="group" aria-label="5'e 5 Aim Laboratuvarı oyun alanı">
-              <!-- 25 hücre JavaScript tarafından oluşturulacak -->
-            </div>
-          </div>
-
-          <p id="aim-status" class="status-message" role="status" aria-live="polite">
-            Bir zorluk seç ve oyuna başla!
-          </p>
-
-          <div class="aim-controls">
-            <button id="aim-start-btn" class="button button-primary start-button" type="button">
-              Oyuna Başla
-            </button>
-          </div>
-
-          <p class="keyboard-hint">
-            Mor hedeflere fareyle veya dokunarak tıkla.
-          </p>
-        </section>
-
-        <section class="aim-info">
-          <div class="save-symbol">✦</div>
-
-          <div>
-            <h3>Aim Laboratuvarı nasıl oynanır?</h3>
-            <p>
-              5×5 alanda beliren neon mor hedeflere olabildiğince hızlı tıkla.
-              Süre bitmeden ne kadar çok hedef vurursan skorun o kadar yükselir.
-            </p>
-          </div>
-        </section>
-        <section class="leaderboard-section"><div class="section-heading"><div><p class="eyebrow">KAUREFLEX GLOBAL</p><h3>Aim Laboratuvarı · Top 100</h3></div><span class="leaderboard-unit">En yüksek skor</span></div><div id="aim-leaderboard" class="leaderboard-list"><p class="leaderboard-empty">Sıralama yükleniyor...</p></div></section>
-      </section>
-
-      <!-- CPS ÖLÇER -->
-      <section id="cps-view" class="cps-view" hidden>
-
-        <div class="cps-heading">
-          <p class="eyebrow">KAUREFLEX TRAINING</p>
-          <h3>CPS Ölçer</h3>
-          <p class="intro">
-            Saniyedeki tıklama hızını ölç ve kendi rekorunu kır!
-          </p>
-        </div>
-
-        <section class="cps-card">
-
-          <div class="cps-duration-area">
-            <p class="eyebrow">TEST SÜRESİ</p>
-
-            <div class="cps-durations">
-              <button class="cps-duration-btn active"
-                data-duration="5" type="button">5 SN</button>
-
-              <button class="cps-duration-btn"
-                data-duration="10" type="button">10 SN</button>
-
-              <button class="cps-duration-btn"
-                data-duration="30" type="button">30 SN</button>
-            </div>
-          </div>
-
-          <div class="cps-stats">
-            <div class="cps-stat">
-              <small>TIKLAMA</small>
-              <strong id="cps-clicks">0</strong>
-            </div>
-
-            <div class="cps-stat">
-              <small>KALAN SÜRE</small>
-              <strong id="cps-time">5.0</strong>
-            </div>
-
-            <div class="cps-stat">
-              <small>ANLIK CPS</small>
-              <strong id="cps-current">0.00</strong>
-            </div>
-          </div>
-
-          <button id="cps-click-area" class="cps-click-area"
-            type="button" disabled>
-            <span class="cps-click-icon">✥</span>
-            <strong id="cps-click-title">BAŞLAMAK İÇİN TIKLA</strong>
-            <small id="cps-click-help">
-              Teste başla ve olabildiğince hızlı tıkla!
-            </small>
-          </button>
-
-          <p id="cps-status" class="status-message"
-            role="status" aria-live="polite">
-            Bir süre seç ve teste başla.
-          </p>
-
-          <div class="cps-controls">
-            <button id="cps-start-btn"
-              class="button button-primary start-button"
-              type="button">
-              Teste Başla
-            </button>
-          </div>
-
-        </section>
-
-        <section class="cps-results">
-          <article class="stat-card">
-            <span class="stat-label">TOPLAM TIKLAMA</span>
-            <strong id="cps-result-clicks">—</strong>
-          </article>
-
-          <article class="stat-card">
-            <span class="stat-label">ORTALAMA CPS</span>
-            <strong id="cps-result-average">—</strong>
-          </article>
-
-          <article class="stat-card">
-            <span class="stat-label">KİŞİSEL REKOR</span>
-            <strong id="cps-result-best">—</strong>
-          </article>
-        </section>
-
-        <section class="aim-info cps-info">
-          <div class="save-symbol">✦</div>
-
-          <div>
-            <h3>CPS Ölçer nasıl oynanır?</h3>
-            <p>
-              5, 10 veya 30 saniyelik sürelerden birini seç.
-              Başlat düğmesine bastıktan sonra mor alana olabildiğince
-              hızlı tıkla. Süre sonunda ortalama CPS değerini görebilirsin.
-            </p>
-          </div>
-        </section>
-        <section class="leaderboard-section"><div class="section-heading"><div><p class="eyebrow">KAUREFLEX GLOBAL</p><h3>CPS Ölçer · Top 100</h3></div><span class="leaderboard-unit">En yüksek CPS</span></div><div id="cps-leaderboard" class="leaderboard-list"><p class="leaderboard-empty">Sıralama yükleniyor...</p></div></section>
-      </section>
-    </div>
-
-    <!-- PROFİL SAYFASI -->
-    <section id="profile-page" class="profile-page" hidden>
-
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">KAUREFLEX HESABI</p>
-          <h3>Profilim</h3>
-        </div>
-
-        <button id="back-home-btn" class="button button-outline">
-          ← Ana Sayfa
-        </button>
-      </div>
-
-      <div class="profile-card">
-        <div class="profile-avatar">K</div>
-
-        <h2 id="profile-username">Kullanıcı</h2>
-        <p id="profile-role" class="profile-role" hidden></p>
-        <p id="profile-email" class="profile-email">e-posta</p>
-
-        <!-- V5 XP VE LEVEL -->
-        <div class="profile-level">
-          <div class="profile-level-heading">
-            <strong id="profile-level">SEVİYE 1</strong>
-            <span id="profile-xp">0 XP</span>
-          </div>
-
-          <div class="profile-xp-track">
-            <div id="profile-xp-fill" class="profile-xp-fill" style="width:0%"></div>
-          </div>
-
-          <small id="profile-xp-next">Sonraki seviyeye ilerle!</small>
-        </div>
-
-        <p class="profile-joined">
-          Üyelik tarihi: <span id="profile-joined">—</span>
-        </p>
-      </div>
-
-      <div class="profile-stats">
-        <article class="stat-card">
-          <span class="stat-label">EN İYİ ORTALAMA</span>
-          <strong id="profile-best-average">—</strong>
-          <small>ms</small>
-        </article>
-
-        <article class="stat-card">
-          <span class="stat-label">GENEL ORTALAMA</span>
-          <strong id="profile-average">—</strong>
-          <small>ms</small>
-        </article>
-
-        <article class="stat-card">
-          <span class="stat-label">EN HIZLI TEPKİ</span>
-          <strong id="profile-fastest">—</strong>
-          <small>ms</small>
-        </article>
-
-        <article class="stat-card">
-          <span class="stat-label">TAMAMLANAN TEST</span>
-          <strong id="profile-test-count">0</strong>
-          <small>test</small>
-        </article>
-      </div>
-
-      <p id="profile-note" class="status-message"></p>
-
-
-
-      <div class="profile-actions">
-        <button id="profile-logout-btn" class="button button-ghost" type="button">
-          <span aria-hidden="true">↪</span> Çıkış Yap
-        </button>
-      </div>
-
-    </section>
-
-    <!-- ARKADAŞLAR SAYFASI -->
-    <section id="social-page" class="social-page" hidden>
-
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">KAUREFLEX MULTIPLAYER</p>
-          <h3>Arkadaşlar</h3>
-          <p class="intro">
-            Arkadaşlarınla yarış, refleksini kanıtla.
-          </p>
-        </div>
-
-        <button id="social-back-btn" class="button button-outline">
-          ← Ana Sayfa
-        </button>
-      </div>
-
-      <!-- ARKADAŞ ARA -->
-      <section class="social-card">
-        <h3>Arkadaş Bul</h3>
-        <p>Kullanıcı adıyla arkadaşlarını bul.</p>
-
-        <div class="social-search">
-          <input
-            id="friend-search-input"
-            type="text"
-            maxlength="24"
-            placeholder="Kullanıcı adı"
-            autocomplete="off"
-          >
-
-          <button
-            id="friend-search-btn"
-            class="button button-primary"
-            type="button"
-          >
-            Ara
-          </button>
-        </div>
-
-        <div id="friend-search-results">
-          <p class="social-empty">
-            Arama sonuçları burada görünecek.
-          </p>
-        </div>
-      </section>
-
-      <!-- GELEN İSTEKLER -->
-      <section class="social-card">
-        <h3>Arkadaşlık İstekleri</h3>
-
-        <div id="friend-requests">
-          <p class="social-empty">
-            Bekleyen istek bulunmuyor.
-          </p>
-        </div>
-      </section>
-
-      <!-- ARKADAŞ LİSTESİ -->
-      <section class="social-card">
-        <h3>Arkadaşlarım</h3>
-
-        <div id="friends-list">
-          <p class="social-empty">
-            Henüz arkadaşın yok.
-          </p>
-        </div>
-      </section>
-
-
-    </section>
-
-    <!-- BAĞIMSIZ PROFİL ARAMA -->
-    <section id="profile-search-page" class="profile-search-page" hidden>
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">KAUREFLEX COMMUNITY</p>
-          <h3>Profilleri Keşfet</h3>
-          <p class="intro">Kullanıcı adını arat, üyelerin profillerini görüntüle.</p>
-        </div>
-        <button id="profile-search-back-btn" class="button button-outline" type="button">← Ana Sayfa</button>
-      </div>
-      <section class="social-card">
-        <h3>Kullanıcı Ara</h3>
-        <p>Aramak istediğin kişinin kullanıcı adını yaz.</p>
-        <div class="social-search">
-          <input id="profile-search-input" type="text" maxlength="24" placeholder="Kullanıcı adı" autocomplete="off">
-          <button id="profile-search-btn" class="button button-primary" type="button">Ara</button>
-        </div>
-        <div id="profile-search-results"><p class="social-empty">Arama sonuçları burada görünecek.</p></div>
-      </section>
-      <section id="public-profile-card" class="social-card public-profile-card" hidden>
-        <div class="section-heading">
-          <div><p class="eyebrow">KAUREFLEX MEMBER</p><h3>Üye Profili</h3></div>
-          <button id="close-public-profile-btn" class="button button-outline" type="button">Kapat</button>
-        </div>
-        <div class="public-profile-content">
-          <div class="profile-avatar public-profile-avatar">K</div>
-          <h2 id="public-profile-username">@kullanıcı</h2>
-          <p id="public-profile-role" class="profile-role" hidden></p>
-          <p class="public-profile-caption">KauReflex üyesi</p>
-          <div class="public-profile-friend-actions">
-            <button id="public-profile-friend-btn" class="button button-primary" type="button">Arkadaş Ekle</button>
-            <p id="public-profile-friend-status" class="status-message" aria-live="polite"></p>
-          </div>
-        </div>
-      </section>
-    </section>
-
-    <!-- KAUREFLEX SOHBET -->
-    <section id="chat-page" class="chat-page" hidden>
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">KAUREFLEX COMMUNITY</p>
-          <h3>Sohbet Merkezi</h3>
-          <p class="intro">Genel sohbete katıl veya arkadaşlarınla özel konuş.</p>
-        </div>
-        <button id="chat-back-btn" class="button button-outline" type="button">← Ana Sayfa</button>
-      </div>
-
-      <div class="chat-layout">
-        <aside class="chat-sidebar">
-          <button id="chat-global-btn" class="chat-room-button active" type="button">
-            <span>🌐</span><span><strong>Genel Sohbet</strong><small>Herkesle konuş</small></span>
-          </button>
-          <div class="chat-private-heading">
-            <strong>Özel Mesajlar</strong>
-          </div>
-          <div class="chat-new-dm">
-            <input id="chat-username-input" type="text" maxlength="24" placeholder="Kullanıcı adı..." autocomplete="off">
-            <button id="chat-open-dm-btn" class="button button-primary" type="button">Sohbet Aç</button>
-          </div>
-          <div id="chat-conversation-list" class="chat-conversation-list">
-            <p class="social-empty">Özel sohbetlerin burada görünecek.</p>
-          </div>
-        </aside>
-
-        <section class="chat-window">
-          <div class="chat-window-heading">
-            <div>
-              <strong id="chat-room-title">🌐 Genel Sohbet</strong>
-              <small id="chat-room-subtitle">KauReflex üyeleriyle konuş</small>
-            </div>
-            <span id="chat-connection-status" class="chat-connection-status">Bağlanıyor...</span>
-          </div>
-          <div id="chat-messages" class="chat-messages" aria-live="polite">
-            <p class="social-empty">Mesajlar yükleniyor...</p>
-          </div>
-          <form id="chat-send-form" class="chat-send-form">
-            <input id="chat-message-input" type="text" maxlength="1000" placeholder="Mesajını yaz..." autocomplete="off" required>
-            <button id="chat-send-btn" class="button button-primary" type="submit">Gönder</button>
-          </form>
-          <p id="chat-status-message" class="chat-status-message" role="status" aria-live="polite"></p>
-        </section>
+        <div class="hero-stamp">YOUR<br>MUSIC.<br>YOUR<br>MOVE.</div>
       </div>
     </section>
 
-    <!-- YÖNETİCİ PANELİ -->
-    <section id="admin-page" class="admin-page" hidden>
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">KAUREFLEX MANAGEMENT</p>
-          <h3>Admin Paneli</h3>
-          <p class="intro">Kullanıcı rollerini buradan yönetebilirsin.</p>
-        </div>
-        <button id="admin-back-btn" class="button button-outline" type="button">
-          ← Ana Sayfa
-        </button>
-      </div>
-
-      <!-- Yalnızca site yöneticisinin görebildiği rol yönetimi -->
-      <section id="admin-role-panel" class="admin-role-panel">
-        <p class="eyebrow">YÖNETİCİ ARAÇLARI</p>
-        <h3>Kullanıcı Rolü Ata</h3>
-        <p class="admin-role-copy">Kullanıcı adını ve profilinde görünecek rolü gir.</p>
-
-        <label for="admin-role-username">Kullanıcı adı</label>
-        <input id="admin-role-username" type="text" maxlength="30"
-          placeholder="Örn. kaunosizm" autocomplete="off">
-
-        <label for="admin-role-name">Rol adı</label>
-        <input id="admin-role-name" type="text" maxlength="32"
-          placeholder="Örn. Efsane Oyuncu" autocomplete="off">
-
-        <div class="admin-role-actions">
-          <button id="admin-role-save-btn" class="button button-primary" type="button">
-            Rolü Kaydet
-          </button>
-          <button id="admin-role-clear-btn" class="button button-outline" type="button">
-            Rolü Kaldır
-          </button>
-        </div>
-        <p id="admin-role-message" class="admin-role-message" aria-live="polite"></p>
-      </section>
-
-      <section id="admin-profile-style-panel" class="admin-role-panel admin-style-panel">
-        <p class="eyebrow">YÖNETİCİ ÖZELLEŞTİRME</p>
-        <h3>Profil Tasarımım</h3>
-        <p class="admin-role-copy">Buradan seçtiğin renkler herkesin gördüğü admin profiline uygulanır.</p>
-        <div class="admin-style-grid">
-          <label for="admin-style-name">Kullanıcı adı rengi<input id="admin-style-name" type="color" value="#ffd36b"></label>
-          <label for="admin-style-card">Profil kartı rengi<input id="admin-style-card" type="color" value="#1b142c"></label>
-          <label for="admin-style-accent">Vurgu rengi<input id="admin-style-accent" type="color" value="#d99a25"></label>
-          <label for="admin-style-avatar">Avatar rengi<input id="admin-style-avatar" type="color" value="#075c32"></label>
-        </div>
-        <div class="admin-style-preview" id="admin-style-preview">
-          <div class="admin-style-preview-avatar" id="admin-style-preview-avatar">A</div>
-          <strong id="admin-style-preview-name">@admin</strong>
-          <small>KAUREFLEX YÖNETİCİSİ · SEVİYE ∞</small>
-        </div>
-        <div class="admin-role-actions">
-          <button id="admin-style-save-btn" class="button button-primary" type="button">Renkleri Kaydet</button>
-          <button id="admin-style-reset-btn" class="button button-outline" type="button">Varsayılana Döndür</button>
-        </div>
-        <p id="admin-style-message" class="admin-role-message" aria-live="polite"></p>
-      </section>
+    <section class="trust-strip">
+      <div class="wrap trust-inner"><span>TEK MERKEZDEN YÖNETİM</span><i></i><span>BAĞIMSIZ SANATÇI ODAKLI</span><i></i><span>ŞEFFAF YAYIN TAKİBİ</span></div>
     </section>
 
-    <footer>
-      <span>KAUREFLEX <span class="footer-dot">•</span> V5</span>
-      <span>Tepki süresi cihazına ve ekranına göre değişebilir.</span>
-    </footer>
+    <section class="section wrap" id="how-it-works">
+      <div class="section-heading"><div><p class="eyebrow">SÜREÇ</p><h2>Yayın yolculuğun,<br><em>kontrol sende.</em></h2></div><p>İlk taslaktan yayın hazırlığına kadar ihtiyaç duyduğun adımları tek bir çalışma alanında bir araya getiriyoruz.</p></div>
+      <div class="steps-grid">
+        <article class="step-card"><span class="step-number">01</span><div class="step-icon">＋</div><h3>Hesabını oluştur</h3><p>Sanatçı profilini kur, bilgilerini ve iletişim tercihlerini düzenle.</p></article>
+        <article class="step-card"><span class="step-number">02</span><div class="step-icon">♫</div><h3>Yayını hazırla</h3><p>Şarkı bilgilerini, kapak görselini ve yayın tercihlerini tek yerde topla.</p></article>
+        <article class="step-card"><span class="step-number">03</span><div class="step-icon">↗</div><h3>Süreci takip et</h3><p>Başvurularını ve yayın durumlarını anlaşılır bir panelden izle.</p></article>
+      </div>
+    </section>
 
+    <section class="feature-band" id="services">
+      <div class="wrap feature-inner">
+        <div><p class="eyebrow light">SANATÇI ÇALIŞMA ALANI</p><h2>Dağınık işler yerine<br><em>tek bir merkez.</em></h2><p>Yayın bilgileri, kapaklar, sanatçı detayları ve başvuru geçmişi için düzenli bir alan.</p><button class="btn btn-light" data-open-auth="register">Sanatçı hesabı oluştur <span>↗</span></button></div>
+        <div class="feature-list">
+          <div><span>01</span><strong>Sanatçı profili</strong><small>Kimliğin ve yayın bilgilerinin tek yerde.</small></div>
+          <div><span>02</span><strong>Yayın yönetimi</strong><small>Single, EP ve albüm hazırlıkları.</small></div>
+          <div><span>03</span><strong>Başvuru takibi</strong><small>Her yayın için anlaşılır durum bilgisi.</small></div>
+          <div><span>04</span><strong>Yönetim desteği</strong><small>Başvuruların incelenmesi ve geri bildirim.</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap about-section" id="about"><p class="eyebrow">KAUNOS DIST HAKKINDA</p><h2>İyi müzik, iyi bir<br><em>işleyişi hak eder.</em></h2><p>KAUNOS DIST, sanatçıların müzik yayın süreçlerini daha düzenli yönetebilmesi için tasarlanan bağımsız bir platformdur. Gerçek dijital mağaza teslimatı, gerekli dağıtım ortaklıkları ve teknik bağlantılar tamamlandığında etkinleştirilecektir.</p></section>
   </main>
 
-  <!-- HESAP PENCERESİ -->
-  <dialog id="account-dialog" class="account-dialog">
-
-    <form method="dialog" class="dialog-close-row">
-      <button class="close-button" aria-label="Kapat">×</button>
-    </form>
-
-    <p class="eyebrow">KAUREFLEX HESABI</p>
-
-    <h3 id="dialog-title">Giriş Yap</h3>
-
-    <p id="dialog-copy" class="dialog-copy">
-      Hesabına giriş yap ve rekorlarını bulutta sakla.
-    </p>
-
-    <label id="username-label" for="username-input" hidden>
-      Kullanıcı adı
-    </label>
-
-    <input id="username-input" maxlength="24"
-      autocomplete="username"
-      placeholder="Kullanıcı adı" hidden>
-
-    <label for="email-input">E-posta</label>
-
-    <input id="email-input" type="email"
-      autocomplete="email"
-      placeholder="ornek@eposta.com">
-
-    <label for="password-input">Şifre</label>
-
-    <input id="password-input" type="password"
-      autocomplete="current-password"
-      placeholder="En az 8 karakter">
-
-    <button id="forgot-btn"
-      class="text-button forgot-button"
-      type="button">
-      Şifremi unuttum
-    </button>
-
-    <p id="dialog-error" class="dialog-error" aria-live="polite"></p>
-
-    <button id="confirm-account-btn"
-      class="button button-primary dialog-submit"
-      type="button">
-      Giriş Yap
-    </button>
-
-    <button id="switch-mode-btn"
-      class="text-button switch-button"
-      type="button">
-      Hesabın yok mu? Kayıt ol
-    </button>
-
-  </dialog>
-
-  <div id="logout-confirm-overlay" class="logout-confirm-overlay" hidden>
-    <section class="logout-confirm-card" role="dialog" aria-modal="true" aria-labelledby="logout-confirm-title">
-      <div class="logout-confirm-icon">↪</div>
-      <h3 id="logout-confirm-title">Çıkış Yap?</h3>
-      <p>Hesabından çıkış yapmak istediğine emin misin?</p>
-      <div class="logout-confirm-actions">
-        <button id="logout-cancel-btn" class="button button-outline" type="button">Vazgeç</button>
-        <button id="logout-confirm-btn" class="button button-primary" type="button">Çıkış Yap</button>
+  <main id="app-view" class="app-shell" hidden>
+    <aside class="app-sidebar" id="app-sidebar">
+      <a class="wordmark sidebar-brand" href="#"><span class="wordmark-mark">K</span><span>KAUNOS <b>DIST</b></span></a>
+      <div class="sidebar-label">ÇALIŞMA ALANI</div>
+      <button class="side-link active" data-page="overview"><span>▦</span> Genel bakış</button>
+      <button class="side-link" data-page="releases"><span>♫</span> Yayınlarım</button>
+      <button class="side-link" data-page="new-release"><span>＋</span> Yeni yayın</button>
+      <div class="sidebar-label account-label">HESAP</div>
+      <button class="side-link" data-page="artist"><span>◉</span> Sanatçı profilim</button>
+      <button class="side-link" data-page="help"><span>?</span> Yardım ve destek</button>
+      <div class="sidebar-bottom"><div class="sidebar-user"><div class="avatar" id="sidebar-avatar">K</div><div><strong id="sidebar-name">Sanatçı</strong><small id="sidebar-email">Hesap</small></div></div><button class="logout-button" id="logout-button">Çıkış yap ↗</button></div>
+    </aside>
+    <section class="app-main">
+      <header class="app-topbar"><button class="mobile-menu-button app-menu-button" id="app-menu-button">☰</button><div><span class="breadcrumb">KAUNOS DIST</span><span class="breadcrumb-sep">/</span><strong id="page-heading">Genel bakış</strong></div><div class="topbar-account"><span class="online-dot"></span><span id="topbar-username">Sanatçı hesabı</span></div></header>
+      <div class="app-content">
+        <section class="app-page" id="page-overview">
+          <div class="welcome-row"><div><p class="eyebrow">SANATÇI PANELİ</p><h1>Hoş geldin, <em id="welcome-name">Sanatçı</em>.</h1><p class="muted">Müzik yayın sürecin için ihtiyacın olan her şey burada.</p></div><button class="btn btn-dark" data-page="new-release">＋ Yeni yayın oluştur</button></div>
+          <div class="summary-grid"><article class="summary-card"><span>TOPLAM YAYIN</span><strong id="stat-releases">0</strong><small>Çalışma alanındaki yayınlar</small></article><article class="summary-card"><span>İNCELEMEDE</span><strong>0</strong><small>Değerlendirme bekleyen</small></article><article class="summary-card"><span>YAYINDA</span><strong>0</strong><small>Dağıtımı tamamlanan</small></article></div>
+          <div class="dashboard-columns"><section class="panel releases-panel"><div class="panel-heading"><div><p class="eyebrow">KÜTÜPHANE</p><h2>Son yayınların</h2></div><button class="subtle-link" data-page="releases">Tümünü gör →</button></div><div class="empty-state"><div class="empty-record">♫</div><h3>Henüz yayın eklemedin</h3><p>İlk yayın taslağını oluşturarak sanatçı çalışma alanını kullanmaya başla.</p><button class="btn btn-outline" data-page="new-release">İlk yayını oluştur</button></div></section><section class="panel checklist-panel"><div class="panel-heading"><div><p class="eyebrow">BAŞLANGIÇ</p><h2>Hesap kontrol listesi</h2></div></div><div class="check-row"><span class="check-circle">✓</span><div><strong>Hesabın oluşturuldu</strong><small>Giriş bilgilerin hazır.</small></div></div><div class="check-row"><span class="check-circle pending">2</span><div><strong>Sanatçı profilini tamamla</strong><small>Görünen sanatçı adını ekle.</small></div></div><div class="check-row"><span class="check-circle pending">3</span><div><strong>İlk yayın taslağını hazırla</strong><small>Yayın bilgilerini bir araya getir.</small></div></div><div class="notice-box"><strong>Dağıtım hakkında</strong><p>Spotify ve diğer dijital mağazalara gerçek teslimat, yetkili dağıtım bağlantısı tamamlandığında açılacaktır.</p></div></section></div>
+        </section>
+        <section class="app-page" id="page-releases" hidden><div class="page-title-row"><div><p class="eyebrow">KÜTÜPHANE</p><h1>Yayınlarım</h1><p class="muted">Oluşturduğun yayın taslaklarını buradan yönet.</p></div><button class="btn btn-dark" data-page="new-release">＋ Yeni yayın</button></div><div class="panel"><div id="release-list" class="release-list"><div class="empty-state"><div class="empty-record">♫</div><h3>Henüz yayın yok</h3><p>Oluşturduğun yayın taslakları burada listelenecek.</p></div></div></div></section>
+        <section class="app-page" id="page-new-release" hidden><div class="page-title-row"><div><p class="eyebrow">YAYIN HAZIRLAMA</p><h1>Yeni yayın oluştur</h1><p class="muted">Yayın bilgilerini girerek bir taslak hazırla.</p></div></div><form class="panel release-form" id="release-form"><div class="form-section-title"><span>01</span><div><h2>Yayın bilgileri</h2><p>Temel yayın detayları.</p></div></div><div class="form-grid"><label>Yayın adı<input name="title" required maxlength="100" placeholder="Örn. Yeni Bir Başlangıç"></label><label>Yayın türü<select name="type"><option>Single</option><option>EP</option><option>Albüm</option></select></label><label>Sanatçı adı<input name="artist" required maxlength="80" placeholder="Sanatçı adı"></label><label>Tür / kategori<input name="genre" maxlength="60" placeholder="Örn. Hip-Hop / Rap"></label><label>Planlanan yayın tarihi<input name="date" type="date"></label><label>Birincil dil<select name="language"><option value="Türkçe">Türkçe</option><option value="İngilizce">İngilizce</option><option value="Diğer">Diğer</option></select></label></div><div class="form-section-title"><span>02</span><div><h2>Dosyalar</h2><p>Kapak ve ses dosyalarını seç.</p></div></div><div class="upload-grid"><label class="upload-box"><input type="file" name="cover" accept="image/jpeg,image/png,image/webp"><span class="upload-symbol">▧</span><strong>Kapak görseli</strong><small>JPG, PNG veya WEBP · Kare format önerilir</small><span class="file-name" data-file-name="cover">Dosya seçilmedi</span></label><label class="upload-box"><input type="file" name="audio" accept="audio/wav,audio/x-wav,audio/flac,audio/mpeg"><span class="upload-symbol">♫</span><strong>Ses dosyası</strong><small>WAV / FLAC / MP3</small><span class="file-name" data-file-name="audio">Dosya seçilmedi</span></label></div><div class="form-footnote">Bu aşamada form yerel bir taslak oluşturur. Dosyaların kalıcı depolanması ve dijital mağazalara teslimat, güvenli depolama ve dağıtım entegrasyonu kurulduğunda etkinleştirilecektir.</div><div class="form-actions"><button class="btn btn-dark" type="submit">Taslağı kaydet <span>↗</span></button><button class="btn btn-text" type="reset">Temizle</button></div><p class="form-message" id="form-message" role="status"></p></form></section>
+        <section class="app-page" id="page-artist" hidden><div class="page-title-row"><div><p class="eyebrow">HESAP</p><h1>Sanatçı profilim</h1><p class="muted">Platformda kullanacağın sanatçı bilgileri.</p></div></div><form class="panel artist-form" id="artist-form"><label>Sanatçı adı<input id="artist-display-name" maxlength="80" placeholder="Sanatçı adın"></label><label>Kısa biyografi<textarea id="artist-bio" rows="4" maxlength="400" placeholder="Kendini ve müziğini kısaca anlat."></textarea></label><div class="form-actions"><button class="btn btn-dark" type="submit">Profili kaydet</button></div><p class="form-message" id="artist-message"></p></form></section>
+        <section class="app-page" id="page-help" hidden><div class="page-title-row"><div><p class="eyebrow">DESTEK</p><h1>Yardım ve destek</h1><p class="muted">KAUNOS DIST çalışma alanı hakkında.</p></div></div><div class="panel help-panel"><h2>Dağıtım süreci nasıl işleyecek?</h2><p>Şu an hesap, sanatçı paneli ve yayın taslağı deneyimi hazırlanıyor. Spotify ve diğer dijital mağazalara gerçek teslimat için yetkili bir dağıtım ortağıyla bağlantı kurulması gerekiyor.</p><h2>Yüklediğim müzikler şu anda mağazalara gönderiliyor mu?</h2><p>Hayır. Dağıtım entegrasyonu henüz etkin değil. Panel, bu bağlantı hazır olana kadar yayın bilgilerini hazırlamak ve yönetmek için kullanılacak.</p></div></section>
       </div>
     </section>
-  </div>
+  </main>
 
+  <dialog class="auth-dialog" id="auth-dialog">
+    <form method="dialog" class="dialog-close-row"><button class="dialog-close" aria-label="Kapat">×</button></form>
+    <div class="dialog-brand"><span class="wordmark-mark">K</span><span>KAUNOS <b>DIST</b></span></div>
+    <p class="eyebrow" id="auth-eyebrow">SANATÇI HESABI</p><h2 id="auth-title">Tekrar hoş geldin.</h2><p class="auth-subtitle" id="auth-subtitle">Hesabına giriş yaparak çalışma alanına devam et.</p>
+    <form id="auth-form" class="auth-form">
+      <label id="username-field" hidden>Kullanıcı adı<input id="auth-username" autocomplete="username" minlength="3" maxlength="20" placeholder="kullaniciadi"></label>
+      <label>E-posta adresi<input id="auth-email" type="email" autocomplete="email" required placeholder="ornek@mail.com"></label>
+      <label>Şifre<input id="auth-password" type="password" autocomplete="current-password" minlength="8" required placeholder="En az 8 karakter"></label>
+      <p class="auth-error" id="auth-error" role="alert"></p>
+      <button class="btn btn-dark btn-full" id="auth-submit" type="submit">Giriş yap <span>↗</span></button>
+    </form>
+    <p class="auth-switch" id="auth-switch">Henüz hesabın yok mu? <button type="button" data-switch-auth="register">Hesap oluştur</button></p>
+    <p class="auth-legal">Devam ederek hesap bilgilerinin KAUNOS DIST hesabını yönetmek için kullanılmasını kabul etmiş olursun.</p>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="wordmark footer-wordmark" href="#"><span class="wordmark-mark">K</span><span>KAUNOS <b>DIST</b></span></a><span>© <span id="year"></span> KAUNOS DIST. Tüm hakları saklıdır.</span><span>INDEPENDENT MUSIC WORKSPACE</span></div></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="script.js?v=20261110-admin-style2"></script>
-
+  <script src="script.js?v=kaunos-dist-1"></script>
 </body>
 </html>
