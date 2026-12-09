@@ -5,3 +5,6 @@
 
 #process,#services,#about{scroll-margin-top:24px}
 .header nav a{display:inline-block;padding:10px 0;transition:color .15s ease}.header nav a:hover,.header nav a:focus-visible{color:#a13d58;text-decoration:underline;text-underline-offset:5px}
+
+/* FAVELA DIST header logo */
+.header .brand-logo{display:flex;align-items:center;gap:0;flex:0 0 auto;height:54px;max-width:210px;overflow:hidden}.header .brand-logo img{display:block;width:auto;height:auto;max-width:190px;max-height:48px;object-fit:contain;object-position:left center}@media(max-width:680px){.header .brand-logo{height:48px;max-width:170px}.header .brand-logo img{max-width:155px;max-height:42px}}
